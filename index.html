@@ -10,21 +10,42 @@
 <body>
 
 <div class="app">
-  <h1>📚 EPUB Image Extractor</h1>
+  <h1>📚 EPUB Toolkit</h1>
 
-  <div id="dropZone" class="drop-zone">
-    <p>Tap or Drag EPUB here</p>
-    <input type="file" id="fileInput" accept=".epub" hidden />
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="extract" role="tab">🖼 Extract Images</button>
+    <button class="tab" data-tab="kobo" role="tab">🧹 Remove Kobo</button>
   </div>
 
-  <div class="controls">
-    <button id="downloadAll" disabled>⬇ Download All</button>
-  </div>
+  <section id="panel-extract" class="panel active">
+    <div id="dropZone" class="drop-zone">
+      <p>Tap or Drag EPUB here</p>
+      <input type="file" id="fileInput" accept=".epub" hidden />
+    </div>
 
-  <div id="status" class="status"></div>
-  <div id="error" class="error"></div>
+    <div class="controls">
+      <button id="downloadAll" disabled>⬇ Download All</button>
+    </div>
 
-  <div id="images" class="grid"></div>
+    <div id="status" class="status"></div>
+    <div id="error" class="error"></div>
+
+    <div id="images" class="grid"></div>
+  </section>
+
+  <section id="panel-kobo" class="panel">
+    <div id="koboDropZone" class="drop-zone">
+      <p>Tap or Drag EPUB here</p>
+      <input type="file" id="koboFileInput" accept=".epub" hidden />
+    </div>
+
+    <div class="controls">
+      <button id="koboDownload" disabled>⬇ Download Cleaned EPUB</button>
+    </div>
+
+    <div id="koboStatus" class="status"></div>
+    <div id="koboError" class="error"></div>
+  </section>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>

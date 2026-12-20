@@ -16,6 +16,37 @@ h1 {
   font-size: 20px;
 }
 
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tab {
+  flex: 1;
+  width: auto;
+  max-width: none;
+  padding: 12px 8px;
+  font-size: 14px;
+  background: #1a1d24;
+  border: 1px solid #2b2f38;
+  border-radius: 10px;
+}
+
+.tab.active {
+  background: #4c8bf5;
+  border-color: #4c8bf5;
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
 /* Drop zone */
 .drop-zone {
   border: 2px dashed #444;
